@@ -63,6 +63,17 @@ Example MCP registration from a source checkout:
 
 The API-key file and secret-output directory must already exist with private permissions before the server starts. If configured, the logo-input directory must already exist, must not be group/other writable, and logo files are limited to PNG, JPG/JPEG or SVG up to 2 MiB.
 
+### HTTP mode
+
+`pocket-id-mcp --http [HOST]:PORT` serves MCP streamable HTTP at `/mcp` instead of stdio, for running behind an MCP gateway on a private network. The container image (`Dockerfile`) starts this way on port 8090.
+
+| Variable | Required | Meaning |
+|---|---:|---|
+| `MCP_AUTH_TOKEN` | yes | Caller token, at least 32 bytes, no whitespace. Every `/mcp` request must carry exactly one `Authorization: Bearer <token>` header. |
+| `MCP_ALLOWED_HOST` | yes | The exact `host:port` callers use. Requests with any other `Host` header get 421. |
+
+Both checks run before the request body is read, and the token comparison runs in constant time. `/healthz` returns `ok` without either check and serves nothing else. The server is stateless, never logs request headers, and the `POCKET_ID_*` settings above apply unchanged: the API-key file, secret-output directory and logo directory live on the server's filesystem.
+
 ## MCP surface
 
 The current source exposes 16 curated tools:

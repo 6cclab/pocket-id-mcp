@@ -4,6 +4,9 @@ This file records user-visible changes to `pocket-id-mcp`. Security fixes with a
 
 ## Unreleased
 
+- Add HTTP mode (`--http [HOST]:PORT`): streamable HTTP at `/mcp`, gated by a caller bearer token (`MCP_AUTH_TOKEN`) and an exact `Host` check (`MCP_ALLOWED_HOST`), plus an unauthenticated `/healthz`. stdio stays the default.
+- Add a container image for HTTP mode (`Dockerfile`) and a workflow that publishes it to `ghcr.io/6cclab/pocket-id-mcp`.
+
 ## 0.1.1 - 2026-08-24
 
 - Added Pocket ID v2.14.0 compatibility for the multi-secret OIDC client lifecycle: bounded secret inventory, zero-downtime secret creation into a private file, optional expiry metadata, and guarded single-secret deletion.

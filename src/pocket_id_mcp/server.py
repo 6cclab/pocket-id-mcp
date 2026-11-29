@@ -239,11 +239,16 @@ async def call_tool(
     ]
 
 
-async def run_stdio(settings: Settings, service: PocketIdService) -> None:
-    from mcp.server.stdio import stdio_server
-
+def configure(settings: Settings, service: PocketIdService) -> None:
+    """Set the settings and service the tool handlers use. Both transports call this before serving."""
     global _settings, _service
     _settings = settings
     _service = service
+
+
+async def run_stdio(settings: Settings, service: PocketIdService) -> None:
+    from mcp.server.stdio import stdio_server
+
+    configure(settings, service)
     async with stdio_server() as (read_stream, write_stream):
         await app.run(read_stream, write_stream, app.create_initialization_options())
